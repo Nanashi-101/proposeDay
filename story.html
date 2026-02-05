@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Our Story ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/story.css" />
+  </head>
+  <body class="story-page">
+    <div id="page">
+      <!-- Background layers reused -->
+      <div class="bg-image"></div>
+      <div class="bg-overlay"></div>
+      <div class="hearts"></div>
+
+      <header class="story-header fade-up">
+        <h1>Our Story</h1>
+        <span class="story-subline">how everything began</span>
+      </header>
+
+      <main class="story">
+        <!-- ACT I -->
+        <section class="right scene fade-up">
+          <p>
+            Baybayy 💖, I still remember the very first day I saw you —
+            something about that moment felt unreal, like it was always meant to
+            happen. That was the day I realized my bhalobasa had quietly begun.
+          </p>
+          <img src="images/p1.jpeg" alt="Memory 1" />
+        </section>
+
+        <!-- ACT II -->
+        <section class="left scene fade-up">
+          <p>
+            When we first started talking, it felt like I was speaking to a
+            mirror — every word felt familiar, every smile felt right. Somewhere
+            deep inside, I knew you were made for amar world.
+          </p>
+          <img src="images/p2.jpeg" alt="Memory 2" />
+        </section>
+
+        <div class="story-divider fade-up">
+          <span>💖</span>
+        </div>
+
+        <!-- ACT III -->
+        <section class="right scene fade-up">
+          <p>
+            Look, Baybayy 💖, I know I’m not perfect, but I promise this — I’ll
+            love you more than you love yourself. I’ll protect your heart, stand
+            beside you always, and be your best friend for amar entire life.
+          </p>
+          <img src="images/p3.jpeg" alt="Memory 3" />
+        </section>
+
+        <!-- ACT IV -->
+        <section class="left scene fade-up">
+          <p>
+            Maybe that’s why fate brought us together — just to keep us side by
+            side, holding on through everything. With tumi in my life, forever
+            doesn’t feel scary… it feels right.
+          </p>
+          <img src="images/p4.jpeg" alt="Memory 4" />
+        </section>
+
+        <!-- CTA -->
+        <section class="scene fade-up end" id="final-scene">
+          <p>
+            And now… there’s something my heart has been wanting to ask you.
+          </p>
+
+          <a
+            href="propose.html"
+            class="storybook-btn"
+            onclick="
+              event.preventDefault();
+              goToProposal();
+            "
+          >
+            Take my hand 💕
+          </a>
+        </section>
+      </main>
+
+      <img src="images/bunny.png" id="bunny" alt="Diary Bunny" />
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/story.js"></script>
+  </body>
+</html>

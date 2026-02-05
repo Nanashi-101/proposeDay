@@ -1,0 +1,537 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* BACKGROUND */
+body {
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(circle at top, #ffd6e8, #f4b7c6, #e7a3b4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* FLOATING HEARTS */
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  z-index: 2;
+  padding: 20px;
+}
+
+/* =====================
+   Music Start Gate
+===================== */
+/* =====================
+   FORCE MUSIC GATE INTERACTION
+===================== */
+
+#music-gate,
+#music-gate * {
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+#music-gate {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+#music-gate:hover {
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 210, 225, 0.35),
+      rgba(0, 0, 0, 0.75)
+    );
+}
+
+
+#music-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+
+  background:
+    radial-gradient(circle at center, rgba(255, 200, 220, 0.25), rgba(0, 0, 0, 0.75));
+
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#music-gate.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Content */
+.gate-content {
+  text-align: center;
+  color: #fff;
+}
+
+.gate-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.gate-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.tap-hint {
+  display: block;
+  margin-top: 28px;
+  font-size: 1.8rem;
+  animation: tapPulse 2s ease-in-out infinite;
+}
+
+@keyframes tapPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+
+/* TITLE */
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  animation: glow 3s ease-in-out infinite;
+}
+
+.title .heart {
+  display: inline-block;
+  animation: beat 1.6s infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(255,105,180,0.9);
+  }
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* SUBTITLE */
+.subtitle {
+  margin-top: 18px;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: fadeUp 1.8s ease forwards;
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+}
+
+/* CUSTOM LOVE BUTTON */
+.love-btn {
+  margin-top: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 32px;
+  border-radius: 999px;
+
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  color: #fff;
+  text-decoration: none;
+
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  box-shadow:
+    0 12px 30px rgba(255, 77, 109, 0.45),
+    inset 0 -4px 10px rgba(255,255,255,0.3);
+
+  transition:
+    transform 0.25s cubic-bezier(.34,1.56,.64,1),
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Hover */
+.love-btn:hover {
+  transform: translateY(-6px) scale(1.08);
+  box-shadow:
+    0 20px 45px rgba(255, 77, 109, 0.65),
+    inset 0 -4px 14px rgba(255,255,255,0.4);
+  background: linear-gradient(135deg, #ff2f5e, #ffa6c1);
+}
+
+/* Focus (keyboard / accessibility) */
+.love-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.6);
+}
+
+/* Click */
+.love-btn:active {
+  transform: scale(0.95);
+}
+
+/* Button heart wiggle */
+.btn-heart {
+  animation: wiggle 1.6s infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(15deg); }
+}
+
+
+.bg-image {
+  position: fixed;
+  inset: 0;
+  background: url("../images/p6.jpeg") center / cover no-repeat;
+  z-index: -3;
+  transform: scale(1.05); /* cinematic zoom */
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 200, 220, 0),
+      rgba(140, 60, 80, 0.26)
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.15),
+      rgba(0,0,0,0.45)
+    );
+
+  backdrop-filter: blur(6px);
+}
+
+
+.hero {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  text-shadow:
+    0 4px 20px rgba(0,0,0,0.6),
+    0 0 40px rgba(255,120,170,0.6);
+}
+
+.subtitle {
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+/* 💖 Pink Glassmorphism Button (FIXED) */
+.pink-glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 38px;
+  margin-top: 42px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+
+  color: #fff;
+  text-decoration: none;
+
+  border-radius: 999px;
+  overflow: hidden; /* ✅ CLIPS SHIMMER */
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 120, 170, 0.6),
+    rgba(255, 90, 140, 0.5)
+  );
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 190, 215, 0.65);
+
+  box-shadow:
+    0 14px 35px rgba(255, 90, 140, 0.45),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+
+  transition:
+    transform 0.25s cubic-bezier(.34,1.56,.64,1),
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+
+  animation: pinkPulse 3s ease-in-out infinite;
+}
+
+/* ✨ PINK shimmer sweep (no white) */
+.pink-glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 180, 210, 0.55),
+    transparent 70%
+  );
+
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Hover */
+.pink-glass-btn:hover {
+  transform: translateY(-6px) scale(1.06);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 150, 200, 0.75),
+    rgba(255, 100, 160, 0.65)
+  );
+
+  box-shadow:
+    0 22px 50px rgba(255, 80, 130, 0.7),
+    0 0 30px rgba(255, 150, 200, 0.75);
+}
+
+.pink-glass-btn:hover::before {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+/* Focus */
+.pink-glass-btn:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(255, 190, 215, 0.85),
+    0 22px 50px rgba(255, 80, 130, 0.7);
+}
+
+/* Click */
+.pink-glass-btn:active {
+  transform: scale(0.95);
+}
+
+/* 💗 Breathing glow */
+@keyframes pinkPulse {
+  0%, 100% {
+    box-shadow:
+      0 14px 35px rgba(255, 90, 140, 0.45),
+      0 0 18px rgba(255, 160, 200, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 20px 45px rgba(255, 70, 120, 0.65),
+      0 0 28px rgba(255, 170, 210, 0.7);
+  }
+}
+
+/* Auto shimmer synced with pulse */
+.pink-glass-btn::before {
+  animation: shimmerPulse 3s ease-in-out infinite;
+}
+
+@keyframes shimmerPulse {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+  45% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(120%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+/* Heart particles */
+.btn-heart {
+  position: absolute;
+  font-size: 12px;
+  opacity: 0.9;
+  animation: floatHeart 1.6s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Page fade-out */
+body.fade-out {
+  animation: pageFade 0.8s ease forwards;
+}
+
+@keyframes pageFade {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.02);
+  }
+}
+
+/* =====================
+   Global Height Safety
+===================== */
+
+@media (max-height: 700px) {
+  html, body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  body {
+    padding: 20px 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .pink-glass-btn,
+  .love-btn {
+    padding: 14px 30px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 24px;
+  }
+
+  .hero {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 2.6rem;
+    line-height: 1.15;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    margin-top: 14px;
+  }
+
+  .pink-glass-btn,
+  .love-btn {
+    margin-top: 32px;
+    padding: 14px 26px;
+    font-size: 0.95rem;
+  }
+
+  /* Reduce background zoom on mobile */
+  .bg-image {
+    transform: scale(1);
+  }
+
+  /* Reduce heavy blur for performance */
+  .bg-overlay {
+    backdrop-filter: blur(3px);
+  }
+}
+
+@media (max-width: 420px) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .pink-glass-btn,
+  .love-btn {
+    width: 100%;
+    max-width: 280px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
